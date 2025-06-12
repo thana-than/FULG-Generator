@@ -3,7 +3,7 @@ import Button from './Button.jsx'
 import ImageExport from './ImageExport.jsx';
 import Render from './renderer.jsx';
 
-const creditLink = 'https://bsky.app/profile/than.pocketmoon.games';
+const creditLink = 'https://thanathan.com';
 const creditCopy = 'Made by Than';
 
 export default function Core() {
