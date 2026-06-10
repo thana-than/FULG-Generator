@@ -6,6 +6,9 @@ import Render from './renderer.jsx';
 const creditLink = 'https://thanathan.com';
 const creditCopy = 'Made by Than';
 
+const gitLink = 'https://github.com/thana-than/FULG-Generator';
+const gitCopy = 'GitHub'
+
 export default function Core() {
     const [isCardReady, setIsCardReady] = React.useState(false);
 
@@ -17,7 +20,7 @@ export default function Core() {
     };
 
     function CopyLine() {
-        return (<a href={creditLink} target={'_blank'} className={'copy'}>{creditCopy}</a>);
+        return (<div className={'copy'}><a href={creditLink} target={'_blank'}>{creditCopy}</a> | <a href={gitLink} target={'_blank'}>{gitCopy}</a></div>);
     }
 
     function SetCanvas(canvas) {

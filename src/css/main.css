@@ -171,7 +171,8 @@ button {
     background: radial-gradient(circle, rgba(233, 245, 204, 1) 0%, rgba(151, 237, 159, 1) 54%, rgba(52, 135, 103, 1) 100%);
 }
 
-.copy {
+.copy,
+.copy a {
     font-size: 10pt;
     padding: 0;
     margin: 0;
