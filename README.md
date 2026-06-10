@@ -1,4 +1,4 @@
-## Fucked Up Little Guy
+# Fucked Up Little Guy
 **See live: [fuckeduplittleguy.com](https://fuckeduplittleguy.com)**
 
 [Made by Than](https://thanathan.com) | [GitHub](https://github.com/thana-than/FULG-Generator) | [Trailer](https://www.youtube.com/watch?v=KYT9zd8qjyg) 
@@ -9,7 +9,7 @@ The Fucked Up Little Guy (FULG) site is my fucked up little experiment in random
 ## Body Parts
 There are 5 image body types: `torso`, `l_arm`, `r_arm`, `legs`, `head`. They sit in their respective subfolders within the `parts` directory.
 The generation always starts by selecting a random torso, then recurse through all joints to complete the body. Part bindings are only when the project is rebuilt.
-See the [To Contribute](#-To-Contribute) section for instructions on how to build and test.
+See the [To Contribute](#to-contribute) section for instructions on how to build and test.
 
 #### Body Part Creation:
 1. Create a png of your body part. Can be whatever size you want for that body part but note the card working space size is `630x880`
@@ -59,13 +59,13 @@ See the [To Contribute](#-To-Contribute) section for instructions on how to buil
 }
 ```
 
-## Background Creation
+## Backgrounds
 Uses a similar setup to body part images and sit in the `parts/background` directory, however the matching json metadata only requires denoting "background" type:
 ##### Example: `parts/ocean.json`:
 ```json
 { "type": "background" }
 ```
-#### A notes on background creation:
+#### A note on background creation:
 Background presentation is a bit fickle as the image is warped to avoid seams when presenting the card in layered 3d. I would recommend padding with larger image dimensions such as `1280x800` to ensure the focal point of the background doesn't appear too distorted.
 
 ## Word Bank
@@ -77,8 +77,8 @@ Anyone can view this bank, but only users with explicit permission can edit.
 1. Fork this Repository.
 2. Run `npm install` in the project directory to install required packages.
 3. Run `npm start` to build a local version of the project.
-4. Follow the instructions above to create [backgrounds](#-background-creation) and [body parts](#-body-part-creation)
-5. [Test your image parts!](#-test-mode)
+4. Follow the instructions above to create [backgrounds](#backgrounds) and [body parts](#body-parts)
+5. [Test your image parts!](#test-mode)
 7. Submit the update as a pull request for approval :)
 
 ## Test Mode
