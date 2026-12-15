@@ -1,6 +1,10 @@
 {
     "name": "fulg-generator",
     "description": "Fucked Up Little Guy Generator",
+    "author": "Than",
     "main": "./dist/electronApp.js",
-    "version": "1.0.4"
+    "version": "1.0.4",
+    "dependencies": {
+        "electron-updater": "^6.8.11"
+    }
 }

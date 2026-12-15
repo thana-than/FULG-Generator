@@ -6,6 +6,7 @@ import Twitch from './js/Twitch.jsx'
 import SendDiscord from './js/DiscordIntegration.js'
 import ComfyJS from "comfy.js";
 import { RenderImageToCanvas } from './js/ImageExport.jsx'
+import UpdateButton from './js/UpdateButton.jsx'
 
 const ACCESS_KEY = 'access_token';
 const REWARD_NAME_KEY = 'reward_name';
@@ -195,7 +196,10 @@ function App() {
     };
 
     if (!token || !username) {
-        return <TwitchAuth client_id={CLIENT_ID} />;
+        return <>
+            <TwitchAuth client_id={CLIENT_ID} />
+            <UpdateButton />
+        </>;
     }
 
     const handleRewardNameChange = (e) => {
@@ -233,6 +237,7 @@ function App() {
             <label>
                 Reward: <input name="rewardName" value={rewardName} onChange={handleRewardNameChange} onKeyDown={handleRewardKeyDown} />
             </label>
+            <UpdateButton />
         </div>
     </>;
 }

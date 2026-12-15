@@ -95,7 +95,8 @@ module.exports = (env, argv) => {
             new CopyWebpackPlugin({
                 patterns: [
                     { from: 'src/assets', to: 'assets' },
-                    { from: 'src/electronApp.js', to: 'electronApp.js' }
+                    { from: 'src/electronApp.js', to: 'electronApp.js' },
+                    { from: 'src/electronPreload.js', to: 'electronPreload.js' }
                 ]
             })
         ],

@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows', 'true');
@@ -19,6 +19,7 @@ function createWindow() {
             contextIsolation: false,
             nodeIntegration: false,
             backgroundThrottling: false,
+            preload: path.join(__dirname, 'electronPreload.js'),
             // devTools: false
         }
     });
@@ -48,6 +49,29 @@ function createWindow() {
             win.restore();  //* Bring it back
         }, 10);
     });
+
+    return win;
 }
 
-app.whenReady().then(createWindow);
+function setUpUpdates(win) {
+    let readyVersion = null;
+    ipcMain.handle('update:get-ready-version', () => readyVersion);
+
+    if (!app.isPackaged)
+        return;
+
+    const { autoUpdater } = require('electron-updater');
+
+    autoUpdater.on('update-downloaded', (info) => {
+        readyVersion = info.version;
+        win.webContents.send('update:ready', readyVersion);
+    });
+
+    autoUpdater.on('error', (error) => console.error('Update failed:', error));
+
+    ipcMain.on('update:install', () => autoUpdater.quitAndInstall());
+
+    autoUpdater.checkForUpdates();
+}
+
+app.whenReady().then(() => setUpUpdates(createWindow()));
