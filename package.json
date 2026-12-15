@@ -11,7 +11,6 @@
     "python_prebuild": "pip install -r python/requirements.txt && python python/buildBackgroundMetas.py && python python/buildWordGenerator.py && python python/buildPartImports.py",
     "twitch:dev": "cross-env TWITCH_BUILD_TYPE=dev npm run python_prebuild && webpack --mode=development --env site=twitch.js && electron ./dist/electronApp.js",
     "twitch": "cross-env TWITCH_BUILD_TYPE=prod npm run python_prebuild && webpack --mode=production --env site=twitch.js dist=electron/dist && electron-builder",
-    "twitch:release": "npm run twitch -- --publish always",
     "watch:webpack": "webpack --mode=development --watch",
     "watch:twitch": "webpack --mode=development --watch --env site=twitch.js",
     "watch:browser": "browser-sync start --server \"dist\" --files \"dist/**/*\""
@@ -29,6 +28,9 @@
     "win": {
       "icon": "src/assets/fulg_icon.png",
       "target": "nsis"
+    },
+    "nsis": {
+      "artifactName": "${name}-Setup-${version}.${ext}"
     },
     "publish": {
       "provider": "github",
@@ -53,6 +55,7 @@
     "@babel/core": "^8.1.7",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^8.1.5",
+    "@semantic-release/exec": "^8.0.0",
     "babel-loader": "^10.1.1",
     "copy-webpack-plugin": "^14.0.0",
     "cross-env": "^10.1.0",
@@ -63,6 +66,7 @@
     "html-webpack-plugin": "^5.6.8",
     "npm-run-all2": "^9.1.0",
     "raw-loader": "^4.0.2",
+    "semantic-release": "^26.0.2",
     "style-loader": "^4.0.0",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.3"
