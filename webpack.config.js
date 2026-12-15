@@ -3,7 +3,7 @@ const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
-module.exports = env => {
+module.exports = (env, argv) => {
     if (env.site == undefined)
         env.site = 'index.js';
 
@@ -33,7 +33,7 @@ module.exports = env => {
                     use: {
                         loader: 'babel-loader',
                         options: {
-                            "presets": ["@babel/preset-env", "@babel/preset-react"]
+                            "presets": ["@babel/preset-env", ["@babel/preset-react", { development: argv.mode === "development" }]]
                         }
                     }
                 },

@@ -7,6 +7,13 @@ import SendDiscord from './js/DiscordIntegration.js'
 import ComfyJS from "comfy.js";
 import { RenderImageToCanvas } from './js/ImageExport.jsx'
 
+const ACCESS_KEY = 'access_token';
+const REWARD_NAME_KEY = 'reward_name';
+const DISCORD_HOOK_KEY = 'discord_webhook';
+const CLIENT_ID = "kv64ab553hk8l0iekzhg6cmg7140x4";
+const VISIBLE_SECONDS = 10;
+const MESSAGE_DELAY = 5;
+
 function App() {
     const [username, setUsername] = React.useState(null);
     const [token, setToken] = React.useState(GetToken());
@@ -17,12 +24,6 @@ function App() {
     const [scene, setScene] = React.useState(null);
     const cardQueue = React.useRef(0);
     const cardIndex = React.useRef(0);
-    const ACCESS_KEY = 'access_token';
-    const REWARD_NAME_KEY = 'reward_name';
-    const DISCORD_HOOK_KEY = 'discord_webhook';
-    const CLIENT_ID = "kv64ab553hk8l0iekzhg6cmg7140x4";
-    const VISIBLE_SECONDS = 10;
-    const MESSAGE_DELAY = 5;
 
     const isProcessingRef = React.useRef(false);
     const queuedIDs = React.useRef(new Map());

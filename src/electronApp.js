@@ -3,7 +3,6 @@ const path = require('path');
 
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows', 'true');
 app.commandLine.appendSwitch('enable-webgl');
-app.commandLine.appendSwitch('ignore-gpu-blacklist');
 
 function createWindow() {
     const home = `file://${path.join(__dirname, 'index.html')}`;
