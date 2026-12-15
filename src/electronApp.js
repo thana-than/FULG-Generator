@@ -26,18 +26,22 @@ function createWindow() {
 
     win.loadURL(home);
 
-    win.webContents.on('will-navigate', (event, newUrl) => {
-        if (newUrl.includes('access_token')) {
-            event.preventDefault();
+    const captureTwitchToken = (event, newUrl) => {
+        if (!newUrl.includes('access_token'))
+            return;
 
-            const token = new URLSearchParams(new URL(newUrl).hash.substring(1)).get('access_token');
-            if (token) {
-                const url = new URL(home);
-                url.searchParams.set("access_token", token);
-                win.loadURL(url.toString());
-            }
+        event.preventDefault();
+
+        const token = new URLSearchParams(new URL(newUrl).hash.substring(1)).get('access_token');
+        if (token) {
+            const url = new URL(home);
+            url.searchParams.set("access_token", token);
+            win.loadURL(url.toString());
         }
-    });
+    };
+
+    win.webContents.on('will-navigate', captureTwitchToken);
+    win.webContents.on('will-redirect', captureTwitchToken);
 
     win.on('minimize', (event) => {
         event.preventDefault();
